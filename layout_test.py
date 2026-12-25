@@ -2,6 +2,7 @@ from guard import *
 import tempfile
 print("Keys per file   File rule   RecallGuard")
 for size in (1,5,10,20,100):
+ print(f"Checking {size} key(s) per file...", flush=True)
  with tempfile.TemporaryDirectory() as d:
   p=Path(d)
   git(p,'init','-q')
@@ -18,3 +19,4 @@ for size in (1,5,10,20,100):
   rows=scan(p,cs)['rows']
   assert [r['status'] for r in rows]==['conflict']+99*['verified']
   print("%13d %11d %13d" % (size,sum(c["file"] not in diff for c in cs),sum(r["status"]=="verified" for r in rows)))
+print("All 5 layouts passed (500 checks).")

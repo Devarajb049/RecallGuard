@@ -18,13 +18,31 @@ def unique(items):
 def invalid(x):
     raise ValueError(x)
 
-def read(repo,sha,path):
-    if not isinstance(path,str) or not path.endswith('.json') or PurePosixPath(path).is_absolute() or '..' in path.split('/') or '\\' in path:
+def read(batch,sha,path):
+    if (not isinstance(path,str) or not path.endswith('.json')
+            or PurePosixPath(path).is_absolute() or '..' in path.split('/')
+            or any(ch in path for ch in ('\\','\n','\r','\0'))):
         raise ValueError('invalid path')
-    key=sha+':'+path
-    if git(repo,'cat-file','-t',key).strip()!='blob' or int(git(repo,'cat-file','-s',key))>1048576:
+    key = (sha + ':' + path).encode()
+    def query(command):
+        batch.stdin.write(command + b' ' + key + b'\n')
+        batch.stdin.flush()
+        header = batch.stdout.readline()
+        if not header:
+            raise RuntimeError('Git batch mode failed. Check git --version (requires Git 2.36+).')
+        fields = header.split()
+        if len(fields) != 3 or fields[1] != b'blob':
+            raise ValueError('missing or non-blob evidence')
+        return int(fields[2])
+    size = query(b'info')
+    if size > 1048576:
         raise ValueError('unsupported evidence')
-    return json.loads(git(repo,'cat-file','blob',key),object_pairs_hook=unique,parse_constant=invalid)
+    if query(b'contents') != size:
+        raise RuntimeError('Git returned inconsistent blob sizes')
+    data = batch.stdout.read(size)
+    if batch.stdout.read(1) != b'\n':
+        raise RuntimeError('Incomplete Git response')
+    return json.loads(data.decode(),object_pairs_hook=unique,parse_constant=invalid)
 
 def lookup(obj,pointer):
     if not isinstance(pointer,str) or not pointer.startswith('/') or re.search('~(?![01])',pointer):
@@ -44,10 +62,16 @@ def same(x,y):
 
 def scan(repo,claims):
     head=commit(repo,'HEAD')
+    with subprocess.Popen(['git','-C',str(repo),'cat-file','--batch-command'],
+                          stdin=subprocess.PIPE,stdout=subprocess.PIPE) as batch:
+        return _scan(repo,claims,head,batch)
+
+def _scan(repo,claims,head,batch):
+    checked={head}
     cache={}
     def evidence(sha,c):
         key=(sha,c['file'])
-        if key not in cache: cache[key]=read(repo,*key)
+        if key not in cache: cache[key]=read(batch,*key)
         return lookup(cache[key],c['pointer'])
     rows=[]
     for c in claims:
@@ -56,7 +80,10 @@ def scan(repo,claims):
         try:
             if c.get('disabled'): r.update(status='disabled',reason='Excluded by reviewer'); continue
             base=c['commit']
-            if not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',base) or commit(repo,base)!=base: continue
+            if not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}',base): continue
+            if base not in checked:
+                if commit(repo,base)!=base: continue
+                checked.add(base)
             old=evidence(base,c)
             if not same(old,c['value']):
                 r['reason']='Original source does not support claim'
