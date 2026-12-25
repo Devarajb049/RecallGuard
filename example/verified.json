@@ -1,0 +1,30 @@
+[
+  {
+    "id": "region",
+    "file": "service.json",
+    "pointer": "/region",
+    "value": "india",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "replicas",
+    "file": "service.json",
+    "pointer": "/replicas",
+    "value": 3,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "tag",
+    "file": "service.json",
+    "pointer": "/tags/0",
+    "value": "blue",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "backup",
+    "file": "service.json",
+    "pointer": "/backup",
+    "value": null,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "head": "e835c574d247300209ff308bbc0a764d3dff75bd",
+  "rows": [
+    {
+      "claim": {
+        "id": "port",
+        "file": "service.json",
+        "pointer": "/port",
+        "value": 4100,
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "conflict",
+      "reason": "Value changed since capture",
+      "current": 5200
+    },
+    {
+      "claim": {
+        "id": "debug",
+        "file": "service.json",
+        "pointer": "/debug",
+        "value": false,
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "conflict",
+      "reason": "Value changed since capture",
+      "current": true
+    },
+    {
+      "claim": {
+        "id": "region",
+        "file": "service.json",
+        "pointer": "/region",
+        "value": "india",
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "verified",
+      "reason": "Matches HEAD",
+      "current": "india"
+    },
+    {
+      "claim": {
+        "id": "replicas",
+        "file": "service.json",
+        "pointer": "/replicas",
+        "value": 3,
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "verified",
+      "reason": "Matches HEAD",
+      "current": 3
+    },
+    {
+      "claim": {
+        "id": "legacy",
+        "file": "service.json",
+        "pointer": "/legacy",
+        "value": "v1",
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "unknown",
+      "reason": "Missing or invalid evidence"
+    },
+    {
+      "claim": {
+        "id": "route",
+        "file": "service.json",
+        "pointer": "/route/a~1b",
+        "value": "/old",
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "conflict",
+      "reason": "Value changed since capture",
+      "current": "/new"
+    },
+    {
+      "claim": {
+        "id": "tag",
+        "file": "service.json",
+        "pointer": "/tags/0",
+        "value": "blue",
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "verified",
+      "reason": "Matches HEAD",
+      "current": "blue"
+    },
+    {
+      "claim": {
+        "id": "backup",
+        "file": "service.json",
+        "pointer": "/backup",
+        "value": null,
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "verified",
+      "reason": "Matches HEAD",
+      "current": null
+    },
+    {
+      "claim": {
+        "id": "wrong type",
+        "file": "service.json",
+        "pointer": "/debug",
+        "value": 0,
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "unknown",
+      "reason": "Original source does not support claim"
+    },
+    {
+      "claim": {
+        "id": "bad path",
+        "file": "service.json",
+        "pointer": "/tags/-1",
+        "value": "blue",
+        "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+      },
+      "status": "unknown",
+      "reason": "Missing or invalid evidence"
+    }
+  ]
+}

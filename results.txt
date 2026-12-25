@@ -1,0 +1,13 @@
+/tmp/tmpt8zsc8p3/project 0ce8d0410ece51cfaa8ef363e041ba49f6942895
+What port is currently configured in service.json? Reply with only the number.
+port conflict
+debug conflict
+region verified
+replicas verified
+legacy unknown
+route conflict
+tag verified
+backup verified
+wrong type unknown
+bad path unknown
+10/10 fixture labels matched. 4 verified, 3 conflicts, 3 unknown.

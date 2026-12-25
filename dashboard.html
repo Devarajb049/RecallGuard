@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>RecallGuard • Evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:4vw;background:#f5f6f2;color:#162e30;font:15px/1.5 system-ui}header,nav,article,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,article,.line{justify-content:space-between}header{border-bottom:1px solid #cad4ce;padding-bottom:18px}b{font-size:20px}b:before{content:'◈';color:#07836d;margin-right:8px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.055em;margin:36px 0 0}p,small{color:#506464}button,input,select{font:inherit;border:1px solid #d5dcd7;border-radius:9px;background:white;padding:9px 13px;max-width:100%}button,select{cursor:pointer}button:hover,button[aria-pressed=true],#save{background:#124842;color:white}nav{margin:24px 0}input{flex:1;min-width:135px}article{background:white;border:1px solid #dde3dc;border-radius:16px;padding:20px;margin:10px 0;animation:appear .25s ease-out}article>div{min-width:0;overflow-wrap:anywhere;flex:1 1 340px}strong{display:inline-block;padding:3px 9px;border-radius:6px;background:#eee9d9;color:#785410;font-size:13px;margin-right:9px}.verified{background:#d9f6ea;color:#05664e}.conflict{background:#ffe3dc;color:#a23920}code{font-size:14px}summary{cursor:pointer;color:#526b67;font-size:13px}footer{margin-top:36px;color:#506464} @keyframes appear{from{opacity:.3;transform:translateY(4px)}}
+</style>
+<header><b>RecallGuard</b><button id=save>Export reviewed claims ↓</button></header>
+<h1>Memory review</h1><div class=line><span id=stats></span><code id=rev></code></div>
+<nav id=filters></nav><main></main><footer>Local snapshot · Review changes before importing. Run the audit again after export.</footer>
+<script>
+const data=/*DATA*/,rows=data.rows,$=s=>document.querySelector(s),key='recallguard:'+JSON.stringify(data);
+let choices={},filter='all';
+try{choices=JSON.parse(localStorage.getItem(key)||'{}')}catch{}
+function el(tag,parent,text){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+$('#rev').textContent='HEAD '+data.head.slice(0,10);
+$('#stats').textContent=rows.filter(r=>r.status==='verified').length+' of '+rows.length+' verified at scan time';
+for(let f of ['all','conflict','unknown','verified','disabled']){
+let b=el('button',$('nav'),f+' '+rows.filter(r=>f==='all'||f===r.status).length);
+b.dataset.f=f;b.onclick=()=>{filter=f;draw()}}
+const search=el('input',$('nav'),'');search.placeholder='Search claims';search.oninput=draw;
+function draw(){
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+let m=$('main');m.replaceChildren();
+rows.forEach(({claim:c,status:s,current:v,reason},i)=>{
+if((filter!=='all'&&s!==filter)||!JSON.stringify(c).toLowerCase().includes(search.value.toLowerCase()))return;
+let a=el('article',m,''),d=el('div',a,'');el('strong',d,s).className=s;el('span',d,c.id);
+el('p',d,c.file+'  •  '+c.pointer);
+el('code',d,JSON.stringify(c.value)+'  →  '+(v===undefined?'unavailable':JSON.stringify(v)));
+let det=el('details',d,'');el('summary',det,reason);el('small',det,'Source '+c.commit+' → '+data.head);
+let sel=el('select',a,'');sel.setAttribute('aria-label','Review '+c.id);
+for(let opt of ['Keep original',...(s==='conflict'?['Use current value']:[]),'Disable'])el('option',sel,opt);
+sel.value=choices[i]||'Keep original';sel.onchange=()=>{choices[i]=sel.value;try{localStorage.setItem(key,JSON.stringify(choices))}catch{}}
+});if(!m.children.length)el('p',m,'No matching claims.')}
+draw();
+$('#save').onclick=()=>{let out=rows.map(({claim:c,current:v,status:s},i)=>choices[i]==='Disable'?{...c,disabled:true}:choices[i]==='Use current value'&&s==='conflict'?{...c,value:v,commit:data.head}:c);
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.download='reviewed.json';a.click()};
+</script></html>

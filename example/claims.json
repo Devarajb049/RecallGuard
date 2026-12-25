@@ -1,0 +1,72 @@
+[
+  {
+    "id": "port",
+    "file": "service.json",
+    "pointer": "/port",
+    "value": 4100,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "debug",
+    "file": "service.json",
+    "pointer": "/debug",
+    "value": false,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "region",
+    "file": "service.json",
+    "pointer": "/region",
+    "value": "india",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "replicas",
+    "file": "service.json",
+    "pointer": "/replicas",
+    "value": 3,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "legacy",
+    "file": "service.json",
+    "pointer": "/legacy",
+    "value": "v1",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "route",
+    "file": "service.json",
+    "pointer": "/route/a~1b",
+    "value": "/old",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "tag",
+    "file": "service.json",
+    "pointer": "/tags/0",
+    "value": "blue",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "backup",
+    "file": "service.json",
+    "pointer": "/backup",
+    "value": null,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "wrong type",
+    "file": "service.json",
+    "pointer": "/debug",
+    "value": 0,
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  },
+  {
+    "id": "bad path",
+    "file": "service.json",
+    "pointer": "/tags/-1",
+    "value": "blue",
+    "commit": "9a0da0685bb0f83cb9b93a7b23052c357ec1c0d4"
+  }
+]
